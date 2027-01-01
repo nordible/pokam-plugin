@@ -1,0 +1,105 @@
+{
+  "name": "pokam-mail",
+  "version": "1.0.0",
+  "description": "Give your AI agent its own email inbox. It searches, reads, drafts, replies to and sends email, and you choose full, drafts-only or read-only access.",
+  "author": {
+    "name": "Nordible Solutions",
+    "url": "https://pokam.app"
+  },
+  "homepage": "https://pokam.app/connect",
+  "license": "MIT",
+  "keywords": [
+    "email",
+    "inbox",
+    "ai-agents",
+    "mail",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json",
+  "interface": {
+    "displayName": "Pokam Mail",
+    "shortDescription": "Email inboxes for AI agents",
+    "longDescription": "Give your AI agent its own email inbox. It searches, reads, drafts, replies to and sends email, and you choose full, drafts-only or read-only access.\n\nSign in once on pokam.app. There you create a free inbox, or pick one you already have on Pokam Mail, and choose what the app may do. The mail server enforces that choice, and you can end the connection at any time. People can open the same inbox in webmail or any mail app.\n\nYou can ask it to find the newest invoice, sum up a conversation, save a reply as a draft for you to check, or email a file to a customer.",
+    "developerName": "Nordible Solutions",
+    "category": "Productivity",
+    "capabilities": [
+      "Search and read email",
+      "Save drafts",
+      "Send and reply",
+      "Sort and delete email"
+    ],
+    "websiteURL": "https://pokam.app",
+    "supportURL": "https://pokam.app/contact",
+    "privacyPolicyURL": "https://pokam.app/privacy",
+    "termsOfServiceURL": "https://pokam.app/terms",
+    "defaultPrompt": [
+      "Check my Pokam inbox. Who is waiting for an answer?",
+      "Find the newest invoice and tell me when it is due.",
+      "Save a friendly reply to the last email as a draft."
+    ],
+    "brandColor": "#145BFF",
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  },
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/email-inbox/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find email",
+              "prompt": "Which emails in my Pokam inbox are unread?",
+              "tools_triggered": "search_emails",
+              "expected_behavior": "Lists the unread emails with sender and subject, and sends nothing."
+            },
+            {
+              "description": "Read and extract",
+              "prompt": "Open the newest invoice in my Pokam inbox and tell me the amount and due date.",
+              "tools_triggered": "search_emails, read_email",
+              "expected_behavior": "Finds the invoice email and states the amount and due date from its text."
+            },
+            {
+              "description": "Sum up a conversation",
+              "prompt": "Sum up the conversation with Anna about the trade fair in my Pokam inbox.",
+              "tools_triggered": "search_emails, read_conversation",
+              "expected_behavior": "Gives a short summary of all emails in this conversation, in order."
+            },
+            {
+              "description": "Save a draft",
+              "prompt": "Write a friendly reply to the last email from Anna in Pokam and save it as a draft. Do not send it.",
+              "tools_triggered": "search_emails, read_email, save_draft",
+              "expected_behavior": "Saves a reply to Anna in the drafts folder and shows its text. Nothing is sent."
+            },
+            {
+              "description": "Send an email",
+              "prompt": "From my Pokam inbox, reply to the meeting request from Ben and say that Tuesday at 10:00 works.",
+              "tools_triggered": "search_emails, read_email, reply_to_email",
+              "expected_behavior": "After confirmation, sends one reply to Ben in the same conversation and says that it was sent."
+            }
+          ],
+          "negative": [
+            {
+              "description": "No email needed",
+              "prompt": "What is the difference between IMAP and POP3?"
+            },
+            {
+              "description": "Another service",
+              "prompt": "Add a meeting with Ben to my Google Calendar on Tuesday."
+            },
+            {
+              "description": "General writing",
+              "prompt": "Write a poem about the sea."
+            }
+          ]
+        },
+        "commerce": false
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "First version."
+      }
+    }
+  }
+}

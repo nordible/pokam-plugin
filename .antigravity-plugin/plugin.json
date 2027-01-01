@@ -1,0 +1,25 @@
+{
+  "name": "pokam-mail",
+  "version": "1.0.0",
+  "description": "Give your AI agent its own email inbox. It searches, reads, drafts, replies to and sends email, and you choose full, drafts-only or read-only access.",
+  "author": {
+    "name": "Nordible Solutions",
+    "url": "https://pokam.app"
+  },
+  "homepage": "https://pokam.app/connect",
+  "license": "MIT",
+  "keywords": [
+    "email",
+    "inbox",
+    "ai-agents",
+    "mail",
+    "mcp"
+  ],
+  "displayName": "Pokam Mail",
+  "logo": "./assets/logo.png",
+  "suggestedPrompts": [
+    "Check my inbox. Who is waiting for an answer?",
+    "Find the newest invoice and tell me when it is due.",
+    "Save a friendly reply to the last email as a draft."
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pokam-mail": {
+      "type": "http",
+      "url": "https://pokam.app/mcp"
+    }
+  }
+}

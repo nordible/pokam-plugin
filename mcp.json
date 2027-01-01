@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "pokam-mail": {
+      "type": "streamable-http",
+      "url": "https://pokam.app/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://pokam.app/oauth/authorize",
+            "tokenUrl": "https://pokam.app/oauth/token",
+            "registrationUrl": "https://pokam.app/oauth/register",
+            "baseScopes": [
+              "mail"
+            ],
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}
