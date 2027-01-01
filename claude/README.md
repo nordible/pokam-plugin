@@ -1,6 +1,6 @@
 # Pokam Mail
 
-Give your AI agent its own email inbox. It can search, read, draft, reply to and send email, and you decide how much it may do.
+Give your AI agent its own email inbox. It can search, read, draft, send, reply to, sort and delete email, and you decide how much it may do.
 
 ## Set up
 
@@ -15,15 +15,25 @@ Give your AI agent its own email inbox. It can search, read, draft, reply to and
 
 No key or password goes into this plugin. Steps for each app: https://pokam.app/connect
 
-## What it can do
+## What it can do in your name
+
+With **full access**, your AI app can act for you in the one inbox you connect:
+
+- **Send email.** `send_email`, `reply_to_email` and `send_draft` send at once to the people your app names, with attachments if you ask for them. Sent email can't be taken back.
+- **Delete email.** `delete_emails` moves email to the deleted items. You can get it back from there.
+- **Change email.** `mark_emails` marks email as read, unread or starred. `move_emails` moves it to another folder.
+
+With **drafts only**, it can read email and save drafts, but it can't send, delete, move or mark anything. With **read only**, it can only read. You choose the access when you sign in, and the mail server enforces it.
+
+It can't pay for anything, publish anything on the web, or change your password or who has access.
+
+## All tools
 
 | Access | Tools |
 | --- | --- |
 | Read only | `get_inbox`, `search_emails`, `read_email`, `read_conversation`, `download_attachment` |
 | Drafts only | The tools above and `save_draft` |
 | Full | The tools above and `send_email`, `reply_to_email`, `send_draft`, `mark_emails`, `move_emails`, `delete_emails` |
-
-`delete_emails` moves email to the deleted items, where you can get it back.
 
 ## Try it
 
